@@ -45,3 +45,4 @@ echo "5. Set main file path: app.py"
 echo "6. Click 'Deploy'"
 echo ""
 echo "🎉 Your app will be live in minutes!"
+
