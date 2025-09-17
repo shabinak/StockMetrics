@@ -5,6 +5,11 @@ A personal web application built with Python and Streamlit that fetches and disp
 ## ✨ Features
 
 - **Multi-ticker Analysis**: Input one or more stock tickers (comma-separated)
+- **Multiple Data Sources**: 
+  - Yahoo Finance (Free, no API key required)
+  - Alpha Vantage (Free tier: 5 calls/minute)
+  - IEX Cloud (Free tier: 50,000 calls/month)
+  - Auto mode with fallback between sources
 - **Comprehensive Metrics**: 
   - Current Price
   - P/E Ratio (trailing)
@@ -16,6 +21,7 @@ A personal web application built with Python and Streamlit that fetches and disp
 - **Interactive Table**: Clean, responsive data display with hover effects
 - **CSV Export**: Download analysis results as CSV file
 - **Error Handling**: Graceful handling of invalid tickers or missing data
+- **Fallback Mechanism**: Automatically tries multiple data sources if one fails
 - **Modern UI**: Wide layout with custom styling and professional appearance
 
 ## 🚀 Quick Start
@@ -49,22 +55,48 @@ A personal web application built with Python and Streamlit that fetches and disp
 
 ## 📖 How to Use
 
-1. **Enter Stock Tickers**: In the sidebar, enter one or more stock symbols separated by commas
+1. **Choose Data Source**: Select your preferred data source from the dropdown:
+   - **Yahoo Finance (Free)**: No API key required, always available
+   - **Alpha Vantage**: Requires free API key, 5 calls/minute limit
+   - **IEX Cloud**: Requires free API key, 50,000 calls/month limit
+   - **Auto**: Tries all available sources with fallback
+
+2. **Enter API Keys** (if using Alpha Vantage or IEX Cloud):
+   - Get free API keys from the respective websites
+   - Enter them in the password fields in the sidebar
+
+3. **Enter Stock Tickers**: In the sidebar, enter one or more stock symbols separated by commas
    - Example: `AAPL, MSFT, GOOGL, TSLA`
    - Case insensitive (AAPL = aapl)
 
-2. **Analyze**: Click the "🔍 Analyze Stocks" button
+4. **Analyze**: Click the "🔍 Analyze Stocks" button
 
-3. **View Results**: 
-   - See all metrics in a formatted table
+5. **View Results**: 
+   - See all metrics in a formatted table with data source information
    - Check summary statistics
    - Download data as CSV if needed
 
-4. **Handle Errors**: If any ticker is invalid, you'll see a warning message
+6. **Handle Errors**: If any ticker is invalid, the app will try other data sources automatically
+
+## 🔑 Getting API Keys
+
+### Alpha Vantage (Free)
+1. Visit [https://www.alphavantage.co/support/#api-key](https://www.alphavantage.co/support/#api-key)
+2. Fill out the form with your email
+3. Get your free API key (5 calls/minute limit)
+
+### IEX Cloud (Free)
+1. Visit [https://iexcloud.io/](https://iexcloud.io/)
+2. Sign up for a free account
+3. Get your API token (50,000 calls/month limit)
+
+### Yahoo Finance
+- No API key required
+- Always available as fallback option
 
 ## 📊 Sample Data
 
-The app fetches real-time data from Yahoo Finance, including:
+The app fetches real-time data from multiple sources, including:
 
 | Metric | Description |
 |--------|-------------|
@@ -84,14 +116,17 @@ The app fetches real-time data from Yahoo Finance, including:
 - **yfinance**: Yahoo Finance data fetching
 - **pandas**: Data manipulation and analysis
 - **numpy**: Numerical computing
+- **requests**: HTTP requests for API calls
+- **python-dotenv**: Environment variable management
 
 ### File Structure
 
 ```
 StockMetrics/
-├── app.py              # Main Streamlit application
-├── requirements.txt    # Python dependencies
-└── README.md          # This file
+├── app.py                 # Main Streamlit application
+├── requirements.txt       # Python dependencies
+├── config_example.py      # API key configuration template
+└── README.md             # This file
 ```
 
 ## 🔧 Customization
