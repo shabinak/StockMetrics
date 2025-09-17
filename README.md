@@ -31,7 +31,7 @@ A personal web application built with Python and Streamlit that fetches and disp
 - Python 3.8 or higher
 - pip (Python package installer)
 
-### Installation
+### Local Installation
 
 1. **Clone or download this repository**
    ```bash
@@ -52,6 +52,17 @@ A personal web application built with Python and Streamlit that fetches and disp
 4. **Open your browser**
    - The app will automatically open in your default browser
    - If not, navigate to `http://localhost:8501`
+
+### 🌐 Deploy Online
+
+**Easiest Option - Streamlit Cloud:**
+1. Push to GitHub
+2. Go to [share.streamlit.io](https://share.streamlit.io)
+3. Deploy in 2 clicks!
+
+**Other Options:**
+- Railway, Heroku, Docker, VPS
+- See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed instructions
 
 ## 📖 How to Use
 
